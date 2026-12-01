@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { PROPERTY, NAV_LINKS } from '@/lib/data';
 import { Facebook, Instagram } from './Icons';
 
@@ -74,6 +75,10 @@ export default function Footer() {
           <p className="text-stone-500 text-xs">
             © {year} {PROPERTY.name}. Tutti i diritti riservati.
           </p>
+          <nav aria-label="Informative legali" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-stone-300">
+            <Link href="/privacy-policy" className="hover:text-amber-400">Privacy Policy</Link>
+            <Link href="/cookie-policy" className="hover:text-amber-400">Cookie Policy</Link>
+          </nav>
         </div>
 
         <div className="mt-6 pt-6 border-t border-stone-800/50 flex items-center justify-center gap-1.5 text-stone-500 text-xs">
