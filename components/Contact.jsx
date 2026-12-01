@@ -1,36 +1,15 @@
 'use client';
 
-import { useState } from 'react';
-import { MapPin, Phone, Mail, Facebook, Instagram, Check } from './Icons';
+import Image from 'next/image';
+import { IconArrowUpRight, IconCalendar } from '@tabler/icons-react';
+import { MapPin, Phone, Mail, Facebook, Instagram } from './Icons';
 import { PROPERTY } from '@/lib/data';
 import useReveal from '@/hooks/useReveal';
 
+const LISTING_URL = 'https://vacanzeinbaita.com/properties/baita-prennstoll-hof/';
+
 export default function Contact() {
   const ref = useReveal();
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    dates: '',
-    guests: '2',
-    message: '',
-  });
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Invio simulato — in produzione: collegare a un backend o servizio email
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-    }, 2000);
-  };
 
   return (
     <section id="contatti" className="py-24 bg-white">
@@ -142,138 +121,47 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Form */}
-          <div className="bg-stone-50 rounded-2xl p-8 md:p-10 border border-stone-100">
-            <h3 className="text-2xl font-serif text-stone-800 mb-6">Richiedi Informazioni</h3>
-
-            {submitted ? (
-              <div className="text-center py-16" aria-live="polite">
-                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-amber-600 text-white shadow-lg shadow-amber-900/20">
-                  <Check className="w-8 h-8" />
-                </div>
-                <p className="text-stone-800 font-serif text-2xl">Grazie!</p>
-                <p className="text-stone-600 mt-3 max-w-xs mx-auto leading-relaxed">
-                  La tua richiesta è stata inviata. Ti risponderemo al più presto.
-                </p>
+          <div className="flex flex-col self-stretch overflow-hidden rounded-2xl border border-stone-200 bg-stone-50">
+            <div
+              className="bg-stone-900 bg-cover bg-center px-6 py-8 md:px-10 md:py-10"
+              style={{ backgroundImage: 'linear-gradient(rgb(0 0 0 / 40%), rgb(0 0 0 / 40%)), url(/images/legno_chiaro.jpg)' }}
+            >
+              <div className="mb-6 inline-block max-w-full rounded-xl bg-white px-4 py-3">
+                <Image src="/vacanze-in-baita.svg" alt="Vacanze in Baita" width={225} height={64} className="h-auto w-44 max-w-full" />
               </div>
-            ) : (
-              <form className="space-y-5" onSubmit={handleSubmit}>
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div>
-                    <label htmlFor="contact-name" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
-                      Nome *
-                    </label>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      autoComplete="name"
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
-                      placeholder="Il tuo nome"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="contact-email" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
-                      Email *
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      autoComplete="email"
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
-                      placeholder="email@esempio.it"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div>
-                    <label htmlFor="contact-phone" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
-                      Telefono
-                    </label>
-                    <input
-                      id="contact-phone"
-                      name="phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      autoComplete="tel"
-                      inputMode="tel"
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
-                      placeholder="+39 ..."
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="contact-guests" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
-                      Ospiti
-                    </label>
-                    <select
-                      id="contact-guests"
-                      name="guests"
-                      value={formData.guests}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
-                    >
-                      {[1, 2, 3, 4, 5].map((n) => (
-                        <option key={n} value={n}>
-                          {n} {n === 1 ? 'ospite' : 'ospiti'}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="contact-dates" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
-                    Date soggiorno
-                  </label>
-                  <input
-                    id="contact-dates"
-                    name="dates"
-                    value={formData.dates}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
-                    placeholder="es. 15 luglio - 22 luglio 2026"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-message" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
-                    Messaggio
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows="4"
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm resize-none"
-                    placeholder="Raccontaci le tue esigenze..."
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-4 bg-amber-700 hover:bg-amber-600 text-white rounded-xl uppercase tracking-wider text-sm font-medium transition-all duration-300 shadow-lg shadow-amber-900/20 disabled:opacity-80 disabled:cursor-not-allowed flex items-center justify-center gap-3"
-                >
-                  {loading ? (
-                    <>
-                      <span className="h-5 w-5 rounded-full border-2 border-white/40 border-t-white animate-spin" />
-                      Invio in corso...
-                    </>
-                  ) : (
-                    'Invia Richiesta'
-                  )}
-                </button>
-              </form>
-            )}
+              <h3 className="font-serif text-3xl text-white md:text-4xl">Disponibilità e richieste</h3>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone-300">
+                Il calendario e le richieste di soggiorno sono gestiti da Vacanze in Baita.
+              </p>
+            </div>
+            <div className="grid flex-1 auto-rows-fr gap-3 p-4 md:p-6">
+              <a
+                href={`${LISTING_URL}#listing_calendar`}
+                className="group flex items-center gap-3 rounded-xl bg-amber-700 p-4 text-white transition-colors hover:bg-amber-800 md:p-5"
+              >
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-white/15">
+                  <IconCalendar aria-hidden="true" className="h-6 w-6" stroke={1.5} />
+                </span>
+                <span className="flex-1">
+                  <span className="block font-medium">Consulta il calendario</span>
+                  <span className="mt-1 block text-sm text-amber-50">Verifica le date disponibili</span>
+                </span>
+                <IconArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" stroke={1.5} />
+              </a>
+              <a
+                href={`${LISTING_URL}#booking_form_request`}
+                className="group flex items-center gap-3 rounded-xl border border-stone-200 bg-white p-4 text-stone-800 transition-colors hover:border-amber-500 hover:bg-amber-50 md:p-5"
+              >
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-amber-100 text-amber-800">
+                  <Mail aria-hidden="true" className="h-6 w-6" />
+                </span>
+                <span className="flex-1">
+                  <span className="block font-medium">Vai al modulo di richiesta</span>
+                  <span className="mt-1 block text-sm text-stone-600">Chiedi informazioni sul soggiorno</span>
+                </span>
+                <IconArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" stroke={1.5} />
+              </a>
+            </div>
           </div>
         </div>
       </div>
