@@ -131,7 +131,7 @@ export default function Contact() {
               </div>
               <h3 className="font-serif text-3xl text-white md:text-4xl">Disponibilità e richieste</h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone-300">
-                Il calendario e le richieste di soggiorno sono gestiti da Vacanze in Baita.
+                Su Vacanze in Baita, il portale dedicato ai soggiorni in baita nel Trentino orientale, puoi consultare le disponibilità e inviare una richiesta di soggiorno.
               </p>
             </div>
             <div className="grid flex-1 auto-rows-fr gap-3 p-4 md:p-6">
