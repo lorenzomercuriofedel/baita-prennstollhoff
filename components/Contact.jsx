@@ -1,0 +1,282 @@
+'use client';
+
+import { useState } from 'react';
+import { MapPin, Phone, Mail, Facebook, Instagram, Check } from './Icons';
+import { PROPERTY } from '@/lib/data';
+import useReveal from '@/hooks/useReveal';
+
+export default function Contact() {
+  const ref = useReveal();
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    dates: '',
+    guests: '2',
+    message: '',
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Invio simulato — in produzione: collegare a un backend o servizio email
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      setSubmitted(true);
+    }, 2000);
+  };
+
+  return (
+    <section id="contatti" className="py-24 bg-white">
+      <div ref={ref} className="max-w-7xl mx-auto px-4 reveal">
+        <div className="grid lg:grid-cols-2 gap-16">
+          {/* Info */}
+          <div>
+            <div className="flex items-center gap-3 text-amber-700 mb-4">
+              <div className="w-8 h-px bg-amber-600" />
+              <span className="text-xs tracking-[0.3em] uppercase font-medium">Contattaci</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-serif text-stone-800 mb-8">
+              Contatti e <br />
+              <span className="text-amber-700">disponibilità</span>
+            </h2>
+            <p className="text-stone-600 text-lg leading-relaxed mb-10">
+              Scrivi o chiama {PROPERTY.owner} per disponibilità, prezzi e dettagli sul soggiorno.
+              Apertura stagionale, check-in dalle {PROPERTY.checkIn} e check-out entro le {PROPERTY.checkOut}.
+            </p>
+
+            <div className="space-y-4">
+              {/* Row 1 — Indirizzo (full width) */}
+              <div className="flex items-center gap-4 p-4 bg-stone-50 rounded-xl">
+                <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                  <MapPin />
+                </div>
+                <div>
+                  <div className="font-medium text-stone-800">Indirizzo</div>
+                  <div className="text-stone-500 text-sm">{PROPERTY.address}</div>
+                  <div className="text-stone-400 text-xs mt-1">GPS {PROPERTY.gps}</div>
+                </div>
+              </div>
+
+              {/* Row 2 — Telefono + Email */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="flex items-center gap-3 p-4 bg-stone-50 rounded-xl">
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                    <Phone />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-medium text-stone-800 text-sm">Telefono</div>
+                    <div className="text-stone-500 text-xs truncate">
+                      <a
+                        href={`tel:${PROPERTY.phone.replace(/\s+/g, '')}`}
+                        className="text-amber-700 hover:underline"
+                      >
+                        {PROPERTY.phone}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-4 bg-stone-50 rounded-xl">
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                    <Mail />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-medium text-stone-800 text-sm">Email</div>
+                    <div className="text-stone-500 text-xs truncate">
+                      <a
+                        href="mailto:prennstollhoff@gmail.com"
+                        className="text-amber-700 hover:underline"
+                      >
+                        prennstollhoff@gmail.com
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Row 3 — Facebook + Instagram */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="flex items-center gap-3 p-4 bg-stone-50 rounded-xl">
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                    <Facebook />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-medium text-stone-800 text-sm">Facebook</div>
+                    <div className="text-stone-500 text-xs truncate">
+                      <a
+                        href="https://www.facebook.com/share/1EC4M6xvf5"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-amber-700 hover:underline"
+                      >
+                        Prennstoll Hof
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-4 bg-stone-50 rounded-xl">
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                    <Instagram />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-medium text-stone-800 text-sm">Instagram</div>
+                    <div className="text-stone-500 text-xs truncate">
+                      <a
+                        href="https://www.instagram.com/prennstollhoff"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-amber-700 hover:underline"
+                      >
+                        @prennstollhoff
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Form */}
+          <div className="bg-stone-50 rounded-2xl p-8 md:p-10 border border-stone-100">
+            <h3 className="text-2xl font-serif text-stone-800 mb-6">Richiedi Informazioni</h3>
+
+            {submitted ? (
+              <div className="text-center py-16" aria-live="polite">
+                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-amber-600 text-white shadow-lg shadow-amber-900/20">
+                  <Check className="w-8 h-8" />
+                </div>
+                <p className="text-stone-800 font-serif text-2xl">Grazie!</p>
+                <p className="text-stone-600 mt-3 max-w-xs mx-auto leading-relaxed">
+                  La tua richiesta è stata inviata. Ti risponderemo al più presto.
+                </p>
+              </div>
+            ) : (
+              <form className="space-y-5" onSubmit={handleSubmit}>
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-name" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                      Nome *
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      autoComplete="name"
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
+                      placeholder="Il tuo nome"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-email" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                      Email *
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      autoComplete="email"
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
+                      placeholder="email@esempio.it"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-phone" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                      Telefono
+                    </label>
+                    <input
+                      id="contact-phone"
+                      name="phone"
+                      type="tel"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      autoComplete="tel"
+                      inputMode="tel"
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
+                      placeholder="+39 ..."
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-guests" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                      Ospiti
+                    </label>
+                    <select
+                      id="contact-guests"
+                      name="guests"
+                      value={formData.guests}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
+                    >
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <option key={n} value={n}>
+                          {n} {n === 1 ? 'ospite' : 'ospiti'}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="contact-dates" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                    Date soggiorno
+                  </label>
+                  <input
+                    id="contact-dates"
+                    name="dates"
+                    value={formData.dates}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
+                    placeholder="es. 15 luglio - 22 luglio 2026"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="contact-message" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                    Messaggio
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    rows="4"
+                    className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm resize-none"
+                    placeholder="Raccontaci le tue esigenze..."
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-4 bg-amber-700 hover:bg-amber-600 text-white rounded-xl uppercase tracking-wider text-sm font-medium transition-all duration-300 shadow-lg shadow-amber-900/20 disabled:opacity-80 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                >
+                  {loading ? (
+                    <>
+                      <span className="h-5 w-5 rounded-full border-2 border-white/40 border-t-white animate-spin" />
+                      Invio in corso...
+                    </>
+                  ) : (
+                    'Invia Richiesta'
+                  )}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
