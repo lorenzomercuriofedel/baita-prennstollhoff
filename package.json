@@ -2,7 +2,7 @@
   "name": "@rhaeticon/prennstoll-hof",
   "private": true,
   "version": "1.0.0",
-  "description": "Sito web Baita Prennstoll Hof — Vacanze in Baita, Valle dei Mocheni",
+  "description": "Sito web Baita Prennstoll Hoff — Vacanze in Baita, Valle dei Mocheni",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

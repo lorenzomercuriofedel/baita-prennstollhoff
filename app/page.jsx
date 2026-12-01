@@ -8,7 +8,6 @@ import HorseSection from '@/components/HorseSection';
 import AreaActivities from '@/components/AreaActivities';
 import InfoSection from '@/components/InfoSection';
 import Reviews from '@/components/Reviews';
-// import Booking from '@/components/Booking'; // TODO: riattivare quando il calendario sarà pronto (~4 mesi)
 import Location from '@/components/Location';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
@@ -27,7 +26,6 @@ export default function HomePage() {
       <AreaActivities />
       <InfoSection />
       <Reviews />
-      {/* <Booking /> — disabilitato in attesa del calendario di prenotazione */}
       <Location />
       <Footer />
     </>

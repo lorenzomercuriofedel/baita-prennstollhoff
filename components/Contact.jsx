@@ -115,7 +115,7 @@ export default function Contact() {
                         rel="noopener noreferrer"
                         className="text-amber-700 hover:underline"
                       >
-                        Prennstoll Hof
+                        Prennstoll Hoff
                       </a>
                     </div>
                   </div>
