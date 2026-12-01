@@ -90,10 +90,10 @@ export default function Contact() {
                     <div className="font-medium text-stone-800 text-sm">Email</div>
                     <div className="text-stone-500 text-xs truncate">
                       <a
-                        href="mailto:prennstollhoff@gmail.com"
+                        href="mailto:baitaprennstollhoff@gmail.com"
                         className="text-amber-700 hover:underline"
                       >
-                        prennstollhoff@gmail.com
+                        baitaprennstollhoff@gmail.com
                       </a>
                     </div>
                   </div>
