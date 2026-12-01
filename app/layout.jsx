@@ -2,7 +2,8 @@ import './globals.css';
 
 export const metadata = {
   title: 'Baita Prennstoll Hoff — Valle dei Mòcheni, 1.600 m',
-  authors: [{ name: 'Rhaeticon', url: 'https://rhaeticon.it' }],
+  authors: [{ name: 'Lorenzo Mercurio Fedel' }, { name: 'Mirko Bosetti' }
+  ],
   description:
     'Tipica baita di alta montagna in Valle dei Mòcheni a 1.600 metri. Legno, pietra e scandole fatte a mano. Prato recintato, sauna esterna, box per cavalli.',
   keywords: [
