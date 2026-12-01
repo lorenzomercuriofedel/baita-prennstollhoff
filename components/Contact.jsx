@@ -48,7 +48,7 @@ export default function Contact() {
             </h2>
             <p className="text-stone-600 text-lg leading-relaxed mb-10">
               Scrivi o chiama {PROPERTY.owner} per disponibilità, prezzi e dettagli sul soggiorno.
-              Apertura stagionale, check-in dalle {PROPERTY.checkIn} e check-out entro le {PROPERTY.checkOut}.
+              Apertura annuale, check-in dalle {PROPERTY.checkIn} e check-out entro le {PROPERTY.checkOut}.
             </p>
 
             <div className="space-y-4">

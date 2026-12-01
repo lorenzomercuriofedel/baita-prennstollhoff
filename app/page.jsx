@@ -19,16 +19,16 @@ export default function HomePage() {
       <Navbar />
       <Hero />
       <About />
+      <Amenities />
       <Gallery />
       <Pricing />
-      <Amenities />
+      <Contact />
       <HorseSection />
       <AreaActivities />
       <InfoSection />
       <Reviews />
       {/* <Booking /> — disabilitato in attesa del calendario di prenotazione */}
       <Location />
-      <Contact />
       <Footer />
     </>
   );
