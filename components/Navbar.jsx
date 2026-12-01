@@ -3,7 +3,18 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { Menu, Close } from './Icons';
-import { NAV_LINKS, PROPERTY } from '@/lib/data';
+import { PROPERTY } from '@/lib/data';
+
+const NAVBAR_LINKS = [
+  { href: '#servizi', label: 'Servizi' },
+  { href: '#galleria', label: 'Galleria' },
+  { href: '#prezzi', label: 'Tariffe' },
+  { href: '#cavalli', label: 'Cavalli' },
+  { href: '#cosa-fare', label: 'Cosa fare' },
+  { href: '#info-utili', label: 'Info utili' },
+  { href: '#recensioni', label: 'Recensioni' },
+  { href: '#contatti', label: 'Contatti' },
+];
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -37,7 +48,7 @@ export default function Navbar() {
 
           {/* Desktop links */}
           <div className="hidden lg:flex items-center gap-8">
-            {NAV_LINKS.map((l) => (
+            {NAVBAR_LINKS.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
@@ -72,7 +83,7 @@ export default function Navbar() {
         {mobileOpen && (
           <div id="mobile-navigation" className="lg:hidden bg-stone-900/98 backdrop-blur-lg border-t border-stone-700/50 mt-2 animate-fade-in">
             <div className="px-4 py-6 flex flex-col gap-4">
-              {NAV_LINKS.map((l) => (
+              {NAVBAR_LINKS.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
