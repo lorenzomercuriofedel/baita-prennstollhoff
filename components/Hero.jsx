@@ -11,15 +11,9 @@ import { PROPERTY } from '@/lib/data';
 const HERO_VIDEO = '/videos/HeroPrenstollHoff_edited.mp4';
 const VIDEO_MIN_DELAY_MS = 2000;
 
-function playHeroVideo(video) {
-  video.muted = true;
-  return video.play();
-}
-
 export default function Hero() {
   const videoRef = useRef(null);
   const [videoVisible, setVideoVisible] = useState(false);
-  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -28,21 +22,16 @@ export default function Hero() {
     // Con Risparmio dati attivo non scarichiamo il video: resta il poster.
     if (navigator.connection?.saveData) return;
 
-    let cancelled = false;
-    video.preload = 'auto';
-    // Safari può attendere una richiesta di riproduzione prima di caricare il video.
+    video.muted = true;
+    video.src = HERO_VIDEO;
     const timer = setTimeout(() => {
-      playHeroVideo(video).catch((error) => {
-        if (!cancelled && error.name === 'NotAllowedError') {
-          setAutoplayBlocked(true);
-        }
+      // La richiesta avvia anche il caricamento se Safari ha ignorato il preload.
+      video.play().catch(() => {
+        // Il poster resta visibile se il browser blocca la riproduzione.
       });
     }, VIDEO_MIN_DELAY_MS);
 
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -50,6 +39,16 @@ export default function Hero() {
       {/* Media block — parte sotto la navbar fissa (h ~80px) per non essere coperto.
           Mobile: blocco in flusso (altezza ridotta), desktop: assoluto a coprire la sezione sotto la navbar */}
       <div className="relative h-[52vh] min-h-[400px] w-full overflow-hidden bg-stone-950 sm:absolute sm:inset-x-0 sm:bottom-0 sm:top-20 sm:h-auto sm:min-h-0">
+        <video
+          ref={videoRef}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          onPlaying={() => setVideoVisible(true)}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
         <Image
           src={heroDesktop}
           alt={PROPERTY.name}
@@ -57,40 +56,12 @@ export default function Hero() {
           priority
           placeholder="blur"
           sizes="100vw"
-          className="object-cover"
-        />
-        <video
-          ref={videoRef}
-          src={HERO_VIDEO}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-hidden="true"
-          onPlaying={() => {
-            setVideoVisible(true);
-            setAutoplayBlocked(false);
-          }}
-          style={{
-            objectFit: 'cover',
-            objectPosition: 'center',
-          }}
-          className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${videoVisible ? 'opacity-100' : 'opacity-0'}`}
+          className={`object-cover transition-opacity duration-1000 ${videoVisible ? 'opacity-0' : 'opacity-100'}`}
         />
 
         {/* Desktop-only: overlay morbido a coprire l'intero video */}
         <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-stone-950/55 via-stone-950/10 to-stone-950/40" />
       </div>
-
-      {autoplayBlocked && (
-        <button
-          type="button"
-          onClick={() => playHeroVideo(videoRef.current).catch(() => {})}
-          className="absolute right-4 top-24 z-20 min-h-11 rounded-lg bg-stone-950/80 px-4 text-sm font-medium text-white"
-        >
-          Riproduci video
-        </button>
-      )}
 
       {/* Content section — su desktop ancorata in basso al centro sopra il video */}
       <div className="relative z-10 px-4 pt-6 pb-4 text-center sm:absolute sm:inset-0 sm:mx-auto sm:flex sm:max-w-7xl sm:items-end sm:justify-center sm:p-0 sm:pb-16">
