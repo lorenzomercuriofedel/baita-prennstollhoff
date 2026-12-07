@@ -1,5 +1,5 @@
 const fields = [
-  ['name', 'Nome', 120],
+  ['name', 'Nome e cognome', 120],
   ['email', 'Email', 254],
   ['phone', 'Telefono', 40],
   ['arrival', 'Arrivo desiderato', 10],

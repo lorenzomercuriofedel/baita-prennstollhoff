@@ -1,8 +1,10 @@
+import { getTranslator, localePath } from '@/lib/i18n';
 import Link from 'next/link';
 import { PROPERTY, NAV_LINKS } from '@/lib/data';
 import { Facebook, Instagram } from './Icons';
 
-export default function Footer() {
+export default function Footer({ locale }) {
+  const t = getTranslator(locale);
   const year = new Date().getFullYear();
 
   return (
@@ -12,8 +14,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <p className="text-stone-400 text-sm leading-relaxed mb-6">
-              Tipica baita di alta montagna a 1.600 metri, in Valle dei Mòcheni.
-              Legno, pietra e scandole fatte a mano — e il silenzio del bosco intorno.
+              {t("Tipica baita di alta montagna a 1.600 metri, in Valle dei Mòcheni. Legno, pietra e scandole fatte a mano — e il silenzio del bosco intorno.")}
             </p>
             <div className="flex items-center gap-4">
               <a
@@ -40,7 +41,7 @@ export default function Footer() {
           {/* Links */}
           <div>
             <h4 className="text-white font-medium mb-4 text-sm uppercase tracking-wider">
-              Link Rapidi
+              {t("Link Rapidi")}
             </h4>
             <div className="space-y-2">
               {NAV_LINKS.map((l) => (
@@ -49,7 +50,7 @@ export default function Footer() {
                   href={l.href}
                   className="block text-stone-400 hover:text-amber-400 text-sm transition-colors"
                 >
-                  {l.label}
+                  {t(l.label)}
                 </a>
               ))}
             </div>
@@ -58,7 +59,7 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h4 className="text-white font-medium mb-4 text-sm uppercase tracking-wider">
-              Contatti
+              {t("Contatti")}
             </h4>
             <div className="space-y-3 text-stone-400 text-sm">
               <p>Fierozzo | Prennstoll</p>
@@ -73,12 +74,12 @@ export default function Footer() {
 
         <div className="border-t border-stone-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-stone-500 text-xs md:justify-start">
-            <span>© {year} {PROPERTY.name}. Tutti i diritti riservati.</span>
+            <span>© {year} {PROPERTY.name}{t(". Tutti i diritti riservati.")}</span>
             <span>Credits: Lorenzo Mercurio Fedel, Mirko Bosetti</span>
           </p>
-          <nav aria-label="Informative legali" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-stone-300">
-            <Link href="/privacy-policy" className="hover:text-amber-400">Privacy Policy</Link>
-            <Link href="/cookie-policy" className="hover:text-amber-400">Cookie Policy</Link>
+          <nav aria-label={t("Informative legali")} className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-stone-300">
+            <Link href={localePath(locale, "/privacy-policy")} className="hover:text-amber-400">{t("Privacy Policy")}</Link>
+            <Link href={localePath(locale, "/cookie-policy")} className="hover:text-amber-400">{t("Cookie Policy")}</Link>
           </nav>
         </div>
 

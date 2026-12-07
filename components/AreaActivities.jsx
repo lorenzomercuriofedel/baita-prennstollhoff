@@ -1,5 +1,6 @@
 'use client';
 
+import { getTranslator } from '@/lib/i18n';
 import { ChefHat, Massage, Phone, Mail, Facebook, Globe } from './Icons';
 import { AREA_ACTIVITIES } from '@/lib/data';
 import useReveal from '@/hooks/useReveal';
@@ -9,7 +10,8 @@ const GROUP_ICONS = {
   ristoranti: ChefHat,
 };
 
-export default function AreaActivities() {
+export default function AreaActivities({ locale }) {
+  const t = getTranslator(locale);
   const ref = useReveal();
 
   return (
@@ -19,14 +21,14 @@ export default function AreaActivities() {
         <div className="text-center mb-16 max-w-2xl mx-auto">
           <div className="flex items-center justify-center gap-3 text-amber-700 mb-4">
             <div className="w-8 h-px bg-amber-600" />
-            <span className="text-xs tracking-[0.3em] uppercase font-medium">Cosa fare in zona</span>
+            <span className="text-xs tracking-[0.3em] uppercase font-medium">{t("Cosa fare in zona")}</span>
             <div className="w-8 h-px bg-amber-600" />
           </div>
           <h2 className="text-4xl md:text-5xl font-serif text-stone-800 leading-tight">
-            Esperienze <span className="text-amber-700">a due passi</span> dalla baita
+            {t("Esperienze")}{' '}<span className="text-amber-700">{t("a due passi")}</span>{' '}{t("dalla baita")}
           </h2>
           <p className="text-stone-500 mt-4">
-            Piccoli rituali di benessere e tavole della tradizione, per arricchire il soggiorno.
+            {t("Piccoli rituali di benessere e tavole della tradizione, per arricchire il soggiorno.")}
           </p>
         </div>
 
@@ -45,15 +47,15 @@ export default function AreaActivities() {
                     )}
                     <div>
                       <p className="text-xs font-medium uppercase tracking-[0.28em] text-amber-700">
-                        {group.label}
+                        {t(group.label)}
                       </p>
                       <h3 className="mt-2 text-2xl md:text-3xl font-serif text-stone-800">
-                        {group.title}
+                        {t(group.title)}
                       </h3>
                     </div>
                   </div>
                   <p className="text-sm text-stone-500 max-w-md md:text-right">
-                    {group.description}
+                    {t(group.description)}
                   </p>
                 </div>
 
@@ -78,14 +80,14 @@ export default function AreaActivities() {
                           </div>
                           <div className="p-8 flex flex-col justify-center">
                             <p className="text-xs font-medium uppercase tracking-[0.24em] text-amber-700">
-                              {item.category}
+                              {t(item.category)}
                             </p>
                             <h4 className="mt-2 text-2xl font-serif text-stone-900">{item.name}</h4>
                             <p className="mt-3 text-sm leading-relaxed text-stone-600">
-                              {item.description}
+                              {t(item.description)}
                             </p>
                             <p className="mt-4 text-xs uppercase tracking-wider text-stone-500">
-                              {item.distance}
+                              {t(item.distance)}
                             </p>
                             {(item.phone || item.email || item.facebook || item.websiteLink) && (
                               <div className="mt-4 space-y-2 border-t border-stone-100 pt-4">
@@ -142,14 +144,14 @@ export default function AreaActivities() {
                         </div>
                         <div className="p-6">
                           <p className="text-xs font-medium uppercase tracking-[0.24em] text-amber-700">
-                            {item.category}
+                            {t(item.category)}
                           </p>
                           <h4 className="mt-2 text-xl font-serif text-stone-900">{item.name}</h4>
                           <p className="mt-3 text-sm leading-relaxed text-stone-600">
-                            {item.description}
+                            {t(item.description)}
                           </p>
                           <p className="mt-4 text-xs uppercase tracking-wider text-stone-500">
-                            {item.distance}
+                            {t(item.distance)}
                           </p>
                           {(item.phone || item.email || item.facebook) && (
                             <div className="mt-4 space-y-2 border-t border-stone-100 pt-4">

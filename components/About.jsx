@@ -1,11 +1,13 @@
 'use client';
 
+import { getTranslator } from '@/lib/i18n';
 import Image from 'next/image';
 import { exterior1, fireplace, interior1, garden } from '@/lib/images';
 import { ABOUT_TEXT, PROPERTY } from '@/lib/data';
 import useReveal from '@/hooks/useReveal';
 
-export default function About() {
+export default function About({ locale }) {
+  const t = getTranslator(locale);
   const ref = useReveal();
 
   return (
@@ -16,14 +18,14 @@ export default function About() {
           <div>
             <div className="flex items-center gap-3 text-amber-700 mb-4">
               <div className="w-8 h-px bg-amber-600" />
-              <span className="text-xs tracking-[0.3em] uppercase font-medium">Tra i boschi di Fierozzo/Vlarotz</span>
+              <span className="text-xs tracking-[0.3em] uppercase font-medium">{t("Tra i boschi di Fierozzo/Vlarotz")}</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-serif text-stone-800 mb-8 leading-tight">
-              La baita
+              {t("La baita")}
             </h2>
             <div className="space-y-5 text-stone-600 leading-relaxed text-lg">
               {ABOUT_TEXT.map((p, i) => (
-                <p key={i}>{p}</p>
+                <p key={i}>{t(p)}</p>
               ))}
             </div>
 
@@ -43,7 +45,7 @@ export default function About() {
                     <span className="text-base sm:text-lg">{s.unit}</span>
                   </div>
                   <div className="text-[10px] sm:text-xs text-stone-500 uppercase tracking-wide sm:tracking-wider mt-1 leading-tight">
-                    {s.label}
+                    {t(s.label)}
                   </div>
                 </div>
               ))}
@@ -54,7 +56,7 @@ export default function About() {
             <div className="relative aspect-square w-full max-w-xl">
               <Image
                 src={exterior1}
-                alt="Esterno"
+                alt={t("Esterno")}
                 fill
                 className="rounded-2xl shadow-lg object-cover"
                 sizes="40vw"

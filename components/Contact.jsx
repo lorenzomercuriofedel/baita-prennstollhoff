@@ -1,5 +1,6 @@
 'use client';
 
+import { getTranslator } from '@/lib/i18n';
 import Image from 'next/image';
 import { useState } from 'react';
 import { IconArrowUpRight, IconCalendar } from '@tabler/icons-react';
@@ -10,7 +11,8 @@ import useReveal from '@/hooks/useReveal';
 const CONTACT_EMAIL = 'baitaprennstollhoff@gmail.com';
 const LISTING_URL = 'https://vacanzeinbaita.com/properties/baita-prennstoll-hof/';
 
-export default function Contact() {
+export default function Contact({ locale }) {
+  const t = getTranslator(locale);
   const ref = useReveal();
 
   const [status, setStatus] = useState('idle');
@@ -55,15 +57,14 @@ export default function Contact() {
           <div>
             <div className="flex items-center gap-3 text-amber-700 mb-4">
               <div className="w-8 h-px bg-amber-600" />
-              <span className="text-xs tracking-[0.3em] uppercase font-medium">Contattaci</span>
+              <span className="text-xs tracking-[0.3em] uppercase font-medium">{t("Contattaci")}</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-serif text-stone-800 mb-8">
-              Contatti e <br />
-              <span className="text-amber-700">disponibilità</span>
+              {t("Contatti e")}{' '}<br />
+              <span className="text-amber-700">{t("disponibilità")}</span>
             </h2>
             <p className="text-stone-600 text-lg leading-relaxed mb-10">
-              Scrivi o chiama {PROPERTY.owner} per disponibilità, prezzi e dettagli sul soggiorno.
-              Apertura annuale, check-in dalle {PROPERTY.checkIn} e check-out entro le {PROPERTY.checkOut}.
+              {t("Scrivi o chiama")}{' '}{PROPERTY.owner}{' '}{t("per disponibilità, prezzi e dettagli sul soggiorno. Apertura annuale, check-in dalle")}{' '}{PROPERTY.checkIn}{' '}{t("e check-out entro le")}{' '}{PROPERTY.checkOut}.
             </p>
 
             <div className="space-y-4">
@@ -73,7 +74,7 @@ export default function Contact() {
                   <MapPin />
                 </div>
                 <div>
-                  <div className="font-medium text-stone-800">Indirizzo</div>
+                  <div className="font-medium text-stone-800">{t("Indirizzo")}</div>
                   <div className="text-stone-500 text-sm">{PROPERTY.address}</div>
                   <div className="text-stone-400 text-xs mt-1">GPS {PROPERTY.gps}</div>
                 </div>
@@ -86,7 +87,7 @@ export default function Contact() {
                     <Phone />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-medium text-stone-800 text-sm">Telefono</div>
+                    <div className="font-medium text-stone-800 text-sm">{t("Telefono")}</div>
                     <div className="text-stone-500 text-xs truncate">
                       <a
                         href={`tel:${PROPERTY.phone.replace(/\s+/g, '')}`}
@@ -163,9 +164,9 @@ export default function Contact() {
               <div className="mb-6 inline-block max-w-full rounded-xl bg-white px-4 py-3">
                 <Image src="/vacanze-in-baita.svg" alt="Vacanze in Baita" width={225} height={64} className="h-auto w-44 max-w-full" />
               </div>
-              <h3 className="font-serif text-3xl text-white md:text-4xl">Disponibilità e richieste</h3>
+              <h3 className="font-serif text-3xl text-white md:text-4xl">{t("Disponibilità e richieste")}</h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone-300">
-                Su Vacanze in Baita, il portale dedicato ai soggiorni in baita nel Trentino orientale, puoi consultare le disponibilità.
+                {t("Su Vacanze in Baita, il portale dedicato ai soggiorni in baita nel Trentino orientale, puoi consultare le disponibilità.")}
               </p>
             </div>
           </div>
@@ -180,19 +181,19 @@ export default function Contact() {
                   <IconCalendar aria-hidden="true" className="h-6 w-6" stroke={1.5} />
                 </span>
                 <span className="flex-1">
-                  <span className="block font-medium">Consulta il calendario</span>
-                  <span className="mt-1 block text-sm text-amber-50">Verifica le date disponibili</span>
+                  <span className="block font-medium">{t("Consulta il calendario")}</span>
+                  <span className="mt-1 block text-sm text-amber-50">{t("Verifica le date disponibili")}</span>
                 </span>
                 <IconArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" stroke={1.5} />
               </a>
 
               <div>
-                <h4 className="mb-2 font-serif text-2xl text-stone-800">Richiedi informazioni</h4>
+                <h4 className="mb-2 font-serif text-2xl text-stone-800">{t("Richiedi informazioni")}</h4>
                 <form className="space-y-5" onSubmit={handleSubmit}>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div>
                       <label htmlFor="contact-name" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
-                        Nome *
+                        {t("Nome e cognome *")}
                       </label>
                       <input
                         id="contact-name"
@@ -201,7 +202,7 @@ export default function Contact() {
                         required
                         autoComplete="name"
                         className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
-                        placeholder="Il tuo nome"
+                        placeholder={t("Il tuo nome e cognome")}
                       />
                     </div>
                     <div>
@@ -216,7 +217,7 @@ export default function Contact() {
                         required
                         autoComplete="email"
                         className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
-                        placeholder="email@esempio.it"
+                        placeholder={t("email@esempio.it")}
                       />
                     </div>
                   </div>
@@ -224,7 +225,7 @@ export default function Contact() {
                   <div className="grid gap-4 md:grid-cols-2">
                     <div>
                       <label htmlFor="contact-phone" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
-                        Telefono
+                        {t("Telefono")}
                       </label>
                       <input
                         id="contact-phone"
@@ -234,12 +235,12 @@ export default function Contact() {
                         autoComplete="tel"
                         inputMode="tel"
                         className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
-                        placeholder="+39 ..."
+                        placeholder={t("Numero di telefono")}
                       />
                     </div>
                     <div>
                       <label htmlFor="contact-guests" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
-                        Ospiti
+                        {t("Ospiti")}
                       </label>
                       <select
                         id="contact-guests"
@@ -249,7 +250,7 @@ export default function Contact() {
                       >
                         {[1, 2, 3, 4, 5].map((n) => (
                           <option key={n} value={n}>
-                            {n} {n === 1 ? 'ospite' : 'ospiti'}
+                            {n} {t(n === 1 ? 'ospite' : 'ospiti')}
                           </option>
                         ))}
                       </select>
@@ -259,7 +260,7 @@ export default function Contact() {
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="min-w-0">
                       <label htmlFor="contact-arrival" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
-                        Arrivo desiderato
+                        {t("Arrivo desiderato")}
                       </label>
                       <input
                         id="contact-arrival"
@@ -270,7 +271,7 @@ export default function Contact() {
                     </div>
                     <div className="min-w-0">
                       <label htmlFor="contact-departure" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
-                        Partenza desiderata
+                        {t("Partenza desiderata")}
                       </label>
                       <input
                         id="contact-departure"
@@ -283,7 +284,7 @@ export default function Contact() {
 
                   <div>
                     <label htmlFor="contact-message" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
-                      Messaggio
+                      {t("Messaggio")}
                     </label>
                     <textarea
                       id="contact-message"
@@ -291,7 +292,7 @@ export default function Contact() {
                         maxLength={3000}
                       rows="4"
                       className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm resize-none"
-                      placeholder="Raccontaci le tue esigenze..."
+                      placeholder={t("Raccontaci le tue esigenze...")}
                     />
                   </div>
 
@@ -303,10 +304,10 @@ export default function Contact() {
                     disabled={status === 'sending'}
                     className="w-full py-4 bg-amber-700 hover:bg-amber-600 text-white rounded-xl uppercase tracking-wider text-sm font-medium transition-all duration-300 shadow-lg shadow-amber-900/20 flex items-center justify-center gap-3"
                   >
-                    {status === 'sending' ? 'Invio in corso…' : 'Invia richiesta'}
+                    {t(status === 'sending' ? 'Invio in corso…' : 'Invia richiesta')}
                   </button>
                   <p role="status" className={status === 'error' ? 'text-sm text-red-700' : 'text-sm text-stone-700'}>
-                    {feedback}
+                    {t(feedback)}
                   </p>
                 </form>
               </div>

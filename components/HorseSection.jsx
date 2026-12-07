@@ -1,11 +1,13 @@
 'use client';
 
+import { getTranslator } from '@/lib/i18n';
 import { Horse } from './Icons';
 import { stableImage } from '@/lib/images';
 import { HORSE_TEXT } from '@/lib/data';
 import useReveal from '@/hooks/useReveal';
 
-export default function HorseSection() {
+export default function HorseSection({ locale }) {
+  const t = getTranslator(locale);
   const ref = useReveal();
 
   return (
@@ -29,13 +31,13 @@ export default function HorseSection() {
           <div>
             <div className="flex items-center gap-3 text-amber-300 mb-4">
               <div className="w-8 h-px bg-amber-400/50" />
-              <span className="text-xs tracking-[0.3em] uppercase">Ospiti con cavallo</span>
+              <span className="text-xs tracking-[0.3em] uppercase">{t("Ospiti con cavallo")}</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-serif text-white mb-8 leading-tight">
-              Box attrezzati<br />
-              <span className="text-amber-300">per equini</span>
+              {t("Box attrezzati")}<br />
+              <span className="text-amber-300">{t("per equini")}</span>
             </h2>
-            <p className="text-amber-100/90 text-lg leading-relaxed mb-8">{HORSE_TEXT}</p>
+            <p className="text-amber-100/90 text-lg leading-relaxed mb-8">{t(HORSE_TEXT)}</p>
             <div className="grid grid-cols-2 gap-4">
               {[
                 { num: '4', label: 'Box attrezzati' },
@@ -47,7 +49,7 @@ export default function HorseSection() {
                 >
                   <div className="text-3xl font-serif text-white">{s.num}</div>
                   <div className="text-amber-200/80 text-xs uppercase tracking-wider mt-1">
-                    {s.label}
+                    {t(s.label)}
                   </div>
                 </div>
               ))}
@@ -58,7 +60,7 @@ export default function HorseSection() {
           <div className="relative">
             <img
               src={stableImage}
-              alt="Area box cavalli"
+              alt={t("Area box cavalli")}
               className="rounded-2xl shadow-2xl w-full h-96 object-cover"
               loading="lazy"
               decoding="async"

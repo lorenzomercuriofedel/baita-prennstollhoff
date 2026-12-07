@@ -1,12 +1,14 @@
 'use client';
 
+import { getTranslator } from '@/lib/i18n';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Close, ChevronLeft, ChevronRight } from './Icons';
 import { ALBUMS } from '@/lib/images';
 import useReveal from '@/hooks/useReveal';
 
-export default function Gallery() {
+export default function Gallery({ locale }) {
+  const t = getTranslator(locale);
   const [openAlbumIdx, setOpenAlbumIdx] = useState(null);
   const [photoIdx, setPhotoIdx] = useState(0);
   const ref = useReveal();
@@ -64,14 +66,14 @@ export default function Gallery() {
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-3 text-amber-400 mb-4">
             <div className="w-8 h-px bg-amber-500/50" />
-            <span className="text-xs tracking-[0.3em] uppercase">Esplora</span>
+            <span className="text-xs tracking-[0.3em] uppercase">{t("Esplora")}</span>
             <div className="w-8 h-px bg-amber-500/50" />
           </div>
           <h2 className="text-4xl md:text-5xl font-serif text-white">
-            La <span className="text-amber-400">Galleria</span>
+            {locale === 'it' && 'La '}<span className="text-amber-400">{t("Galleria")}</span>
           </h2>
           <p className="mt-4 text-stone-400 max-w-xl mx-auto">
-            La baita è ad uso esclusivo. Sfoglia gli album per scoprire gli spazi e la valle in ogni stagione.
+            {t("La baita è ad uso esclusivo. Sfoglia gli album per scoprire gli spazi e la valle in ogni stagione.")}
           </p>
         </div>
 
@@ -85,12 +87,12 @@ export default function Gallery() {
                 type="button"
                 onClick={() => openAlbum(i)}
                 className="group relative overflow-hidden rounded-2xl bg-stone-800 border border-white/5 text-left focus:outline-none focus:ring-2 focus:ring-amber-400 transition-shadow hover:shadow-2xl hover:shadow-amber-900/30"
-                aria-label={`Apri album ${a.title} — ${a.images.length} foto`}
+                aria-label={`${t("Apri album")} ${t(a.title)} — ${a.images.length} ${t("foto")}`}
               >
                 <div className="relative w-full aspect-[4/5]">
                   <Image
                     src={cover.src}
-                    alt={cover.alt}
+                    alt={t(a.title)}
                     fill
                     className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -103,17 +105,17 @@ export default function Gallery() {
                   {/* Count badge */}
                   <div className="absolute top-4 right-4 inline-flex items-center gap-2 rounded-full bg-stone-950/60 backdrop-blur-sm border border-white/10 px-3 py-1.5 text-xs text-white/90">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                    {a.images.length} foto
+                    {a.images.length}{' '}{t("foto")}
                   </div>
 
                   {/* Content */}
                   <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-                    <h3 className="font-serif text-white text-2xl">{a.title}</h3>
+                    <h3 className="font-serif text-white text-2xl">{t(a.title)}</h3>
                     <p className="text-stone-300/90 mt-2 leading-relaxed text-sm">
-                      {a.description}
+                      {t(a.description)}
                     </p>
                     <div className="mt-4 inline-flex items-center gap-2 text-amber-400 text-xs uppercase tracking-[0.2em] opacity-90 transition-all duration-500 group-hover:gap-3">
-                      Apri album
+                      {t("Apri album")}
                       <ChevronRight className="w-4 h-4" />
                     </div>
                   </div>
@@ -142,7 +144,7 @@ export default function Gallery() {
           >
             <div className="text-white">
               <h3 id="gallery-lightbox-title" className="font-serif text-lg md:text-xl">
-                {album.title}
+                {t(album.title)}
               </h3>
               <p className="text-white/60 text-xs mt-0.5">
                 {photoIdx + 1} / {photos.length}
@@ -152,7 +154,7 @@ export default function Gallery() {
               type="button"
               className="text-white/70 hover:text-white p-2 -mr-2"
               onClick={closeAlbum}
-              aria-label="Chiudi"
+              aria-label={t("Chiudi")}
             >
               <Close />
             </button>
@@ -168,7 +170,7 @@ export default function Gallery() {
                   e.stopPropagation();
                   navigate(-1);
                 }}
-                aria-label="Precedente"
+                aria-label={t("Precedente")}
               >
                 <ChevronLeft />
               </button>
@@ -179,7 +181,7 @@ export default function Gallery() {
                   e.stopPropagation();
                   navigate(1);
                 }}
-                aria-label="Successiva"
+                aria-label={t("Successiva")}
               >
                 <ChevronRight />
               </button>
@@ -188,7 +190,7 @@ export default function Gallery() {
 
           <img
             src={photos[photoIdx].src}
-            alt={photos[photoIdx].alt}
+            alt={t(album.title)}
             className="max-w-full max-h-[85vh] object-contain rounded-lg select-none"
             onClick={(e) => e.stopPropagation()}
             decoding="async"
@@ -211,7 +213,7 @@ export default function Gallery() {
                         ? 'border-amber-400 ring-2 ring-amber-400/40 scale-105'
                         : 'border-white/10 opacity-60 hover:opacity-100'
                     }`}
-                    aria-label={`Vai alla foto ${idx + 1}`}
+                    aria-label={`${t("Vai alla foto")} ${idx + 1}`}
                   >
                     <img
                       src={p.src}

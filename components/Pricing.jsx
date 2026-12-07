@@ -1,5 +1,6 @@
 'use client';
 
+import { getTranslator } from '@/lib/i18n';
 import useReveal from '@/hooks/useReveal';
 
 const PRICES = [
@@ -17,7 +18,8 @@ const PRICES = [
   },
 ];
 
-export default function Pricing() {
+export default function Pricing({ locale }) {
+  const t = getTranslator(locale);
   const ref = useReveal();
 
   return (
@@ -34,8 +36,8 @@ export default function Pricing() {
 
       <div ref={ref} className="max-w-4xl mx-auto px-4 py-16 reveal">
         <div className="text-center mb-12">
-          <p className="text-xs tracking-[0.35em] uppercase text-amber-700 font-medium mb-3">Prezzi</p>
-          <h2 className="text-5xl md:text-6xl font-serif text-stone-800">Tariffe</h2>
+          <p className="text-xs tracking-[0.35em] uppercase text-amber-700 font-medium mb-3">{t("Prezzi")}</p>
+          <h2 className="text-5xl md:text-6xl font-serif text-stone-800">{t("Tariffe")}</h2>
           <div className="mx-auto mt-4 w-12 h-px bg-amber-600" />
         </div>
 
@@ -60,8 +62,8 @@ export default function Pricing() {
                 background: 'linear-gradient(160deg, rgba(255,255,245,0.10) 0%, transparent 60%)',
               }} />
               <div className="relative">
-                <p className="text-xs uppercase tracking-[0.28em] mb-1 text-white/80 font-medium">{p.sublabel}</p>
-                <h3 className="text-2xl font-serif text-white">{p.label}</h3>
+                <p className="text-xs uppercase tracking-[0.28em] mb-1 text-white/80 font-medium">{locale === 'it' && p.sublabel}</p>
+                <h3 className="text-2xl font-serif text-white">{t(p.label)}</h3>
               </div>
               <div className="relative flex items-end gap-6">
                 <div>
@@ -79,7 +81,7 @@ export default function Pricing() {
         </div>
 
         <p className="mt-8 mx-auto text-center text-sm text-stone-600 leading-relaxed max-w-lg">
-          * I prezzi per il mese di Agosto, Natale e Capodanno vanno richiesti al proprietario della baita. La tabella dei prezzi qui formulata non ha validità per i citati periodi.
+          {t("* I prezzi per il mese di Agosto, Natale e Capodanno vanno richiesti al proprietario della baita. La tabella dei prezzi qui formulata non ha validità per i citati periodi.")}
         </p>
       </div>
     </section>
