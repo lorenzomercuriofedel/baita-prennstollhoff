@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { useState } from 'react';
 import { IconArrowUpRight, IconCalendar } from '@tabler/icons-react';
 import { MapPin, Phone, Mail, Facebook, Instagram } from './Icons';
 import { PROPERTY } from '@/lib/data';
@@ -12,24 +13,38 @@ const LISTING_URL = 'https://vacanzeinbaita.com/properties/baita-prennstoll-hof/
 export default function Contact() {
   const ref = useReveal();
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const subject = encodeURIComponent('Richiesta informazioni – Baita Prennstoll Hoff');
-    const body = [
-      ['Nome', fields.get('name')],
-      ['Email', fields.get('email')],
-      ['Telefono', fields.get('phone')],
-      ['Date soggiorno', fields.get('dates')],
-      ['Ospiti', fields.get('guests')],
-      ['Messaggio', fields.get('message')],
-    ]
-      .map(([label, value]) => [label, value.trim()])
-      .filter(([, value]) => value)
-      .map(([label, value]) => `${label}: ${value}`)
-      .join('\r\n');
+  const [status, setStatus] = useState('idle');
+  const [feedback, setFeedback] = useState('');
 
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(body)}`;
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (status === 'sending') return;
+
+    const form = event.currentTarget;
+    const fields = Object.fromEntries(new FormData(form));
+    setStatus('sending');
+    setFeedback('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(fields),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        setStatus('error');
+        setFeedback(result.error || 'Invio non riuscito. Riprova tra poco.');
+        return;
+      }
+
+      form.reset();
+      setStatus('success');
+      setFeedback('Richiesta inviata. Ti risponderemo all’indirizzo indicato.');
+    } catch {
+      setStatus('error');
+      setFeedback('Invio non riuscito. Riprova tra poco.');
+    }
   }
 
   return (
@@ -140,11 +155,9 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className="flex flex-col self-stretch overflow-hidden rounded-2xl border border-stone-200 bg-stone-50">
             <div
-              className="bg-stone-900 bg-cover bg-center px-6 py-8 md:px-10 md:py-10"
+              className="mt-8 rounded-2xl bg-stone-900 bg-cover bg-center px-6 py-8 md:px-10 md:py-10"
               style={{ backgroundImage: 'linear-gradient(rgb(0 0 0 / 40%), rgb(0 0 0 / 40%)), url(/images/legno_chiaro.jpg)' }}
             >
               <div className="mb-6 inline-block max-w-full rounded-xl bg-white px-4 py-3">
@@ -155,6 +168,9 @@ export default function Contact() {
                 Su Vacanze in Baita, il portale dedicato ai soggiorni in baita nel Trentino orientale, puoi consultare le disponibilità.
               </p>
             </div>
+          </div>
+
+          <div className="self-start rounded-2xl border border-stone-200 bg-stone-50">
             <div className="space-y-6 p-4 md:p-6">
               <a
                 href={`${LISTING_URL}#listing_calendar`}
@@ -172,9 +188,6 @@ export default function Contact() {
 
               <div>
                 <h4 className="mb-2 font-serif text-2xl text-stone-800">Richiedi informazioni</h4>
-                <p className="mb-5 text-sm text-stone-600">
-                  Compila il modulo, poi invia il messaggio precompilato dalla tua app di posta.
-                </p>
                 <form className="space-y-5" onSubmit={handleSubmit}>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div>
@@ -184,6 +197,7 @@ export default function Contact() {
                       <input
                         id="contact-name"
                         name="name"
+                        maxLength={120}
                         required
                         autoComplete="name"
                         className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
@@ -197,6 +211,7 @@ export default function Contact() {
                       <input
                         id="contact-email"
                         name="email"
+                        maxLength={254}
                         type="email"
                         required
                         autoComplete="email"
@@ -214,6 +229,7 @@ export default function Contact() {
                       <input
                         id="contact-phone"
                         name="phone"
+                        maxLength={40}
                         type="tel"
                         autoComplete="tel"
                         inputMode="tel"
@@ -247,6 +263,7 @@ export default function Contact() {
                     <input
                       id="contact-dates"
                       name="dates"
+                        maxLength={160}
                       className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
                       placeholder="es. 15–22 luglio"
                     />
@@ -259,18 +276,26 @@ export default function Contact() {
                     <textarea
                       id="contact-message"
                       name="message"
+                        maxLength={3000}
                       rows="4"
                       className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm resize-none"
                       placeholder="Raccontaci le tue esigenze..."
                     />
                   </div>
 
+                  <div hidden>
+                    <input type="text" name="website" autoComplete="off" tabIndex={-1} />
+                  </div>
                   <button
                     type="submit"
+                    disabled={status === 'sending'}
                     className="w-full py-4 bg-amber-700 hover:bg-amber-600 text-white rounded-xl uppercase tracking-wider text-sm font-medium transition-all duration-300 shadow-lg shadow-amber-900/20 flex items-center justify-center gap-3"
                   >
-                    Apri l’app di posta
+                    {status === 'sending' ? 'Invio in corso…' : 'Invia richiesta'}
                   </button>
+                  <p role="status" className={status === 'error' ? 'text-sm text-red-700' : 'text-sm text-stone-700'}>
+                    {feedback}
+                  </p>
                 </form>
               </div>
             </div>
