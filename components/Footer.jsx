@@ -72,8 +72,9 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-stone-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-stone-500 text-xs">
-            © {year} {PROPERTY.name}. Tutti i diritti riservati.
+          <p className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-stone-500 text-xs md:justify-start">
+            <span>© {year} {PROPERTY.name}. Tutti i diritti riservati.</span>
+            <span>Credits: Lorenzo Mercurio Fedel, Mirko Bosetti</span>
           </p>
           <nav aria-label="Informative legali" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-stone-300">
             <Link href="/privacy-policy" className="hover:text-amber-400">Privacy Policy</Link>
@@ -81,9 +82,6 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-6 pt-6 border-t border-stone-800/50 flex items-center justify-center gap-1.5 text-stone-500 text-xs">
-          <span>Credits: Lorenzo Mercurio Fedel, Mirko Bosetti</span>
-        </div>
       </div>
     </footer>
   );
