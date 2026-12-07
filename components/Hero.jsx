@@ -9,13 +9,17 @@ import heroDesktop from '@/public/images/esterno/baita_esterno_1.jpeg';
 import { PROPERTY } from '@/lib/data';
 
 const HERO_VIDEO = '/videos/HeroPrenstollHoff_edited.mp4';
-// Il video appare solo quando è scaricato a sufficienza (canplaythrough)
-// E sono passati almeno 2s — fino ad allora resta visibile il poster.
 const VIDEO_MIN_DELAY_MS = 2000;
+
+function playHeroVideo(video) {
+  video.muted = true;
+  return video.play();
+}
 
 export default function Hero() {
   const videoRef = useRef(null);
   const [videoVisible, setVideoVisible] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -25,34 +29,19 @@ export default function Hero() {
     if (navigator.connection?.saveData) return;
 
     let cancelled = false;
-    let onReady;
-
-    const minDelay = new Promise((resolve) => setTimeout(resolve, VIDEO_MIN_DELAY_MS));
-    const downloaded = new Promise((resolve) => {
-      // HAVE_ENOUGH_DATA: può riprodurre fino alla fine senza buffering
-      if (video.readyState >= 4) return resolve();
-      onReady = resolve;
-      video.addEventListener('canplaythrough', onReady, { once: true });
-    });
-
-    // Avvia il download in background; il poster (priority) è già preloadato
-    // nell'<head> quindi vince comunque la corsa alla banda.
     video.preload = 'auto';
-    video.load();
-
-    Promise.all([minDelay, downloaded]).then(() => {
-      if (cancelled) return;
-      const play = video.play();
-      if (play && typeof play.then === 'function') {
-        play.then(() => setVideoVisible(true)).catch(() => {});
-      } else {
-        setVideoVisible(true);
-      }
-    });
+    // Safari può attendere una richiesta di riproduzione prima di caricare il video.
+    const timer = setTimeout(() => {
+      playHeroVideo(video).catch((error) => {
+        if (!cancelled && error.name === 'NotAllowedError') {
+          setAutoplayBlocked(true);
+        }
+      });
+    }, VIDEO_MIN_DELAY_MS);
 
     return () => {
       cancelled = true;
-      if (onReady) video.removeEventListener('canplaythrough', onReady);
+      clearTimeout(timer);
     };
   }, []);
 
@@ -78,6 +67,10 @@ export default function Hero() {
           playsInline
           preload="none"
           aria-hidden="true"
+          onPlaying={() => {
+            setVideoVisible(true);
+            setAutoplayBlocked(false);
+          }}
           style={{
             objectFit: 'cover',
             objectPosition: 'center',
@@ -88,6 +81,16 @@ export default function Hero() {
         {/* Desktop-only: overlay morbido a coprire l'intero video */}
         <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-stone-950/55 via-stone-950/10 to-stone-950/40" />
       </div>
+
+      {autoplayBlocked && (
+        <button
+          type="button"
+          onClick={() => playHeroVideo(videoRef.current).catch(() => {})}
+          className="absolute right-4 top-24 z-20 min-h-11 rounded-lg bg-stone-950/80 px-4 text-sm font-medium text-white"
+        >
+          Riproduci video
+        </button>
+      )}
 
       {/* Content section — su desktop ancorata in basso al centro sopra il video */}
       <div className="relative z-10 px-4 pt-6 pb-4 text-center sm:absolute sm:inset-0 sm:mx-auto sm:flex sm:max-w-7xl sm:items-end sm:justify-center sm:p-0 sm:pb-16">

@@ -11,6 +11,13 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (max-width: 639px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
 body {
   font-family: var(--font-sans);
   background: #fafaf9;
@@ -41,21 +48,23 @@ img {
 }
 
 /* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
+@media (min-width: 640px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
 
-::-webkit-scrollbar-track {
-  background: #1c1917;
-}
+  ::-webkit-scrollbar-track {
+    background: #1c1917;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #92400e;
-  border-radius: 4px;
-}
+  ::-webkit-scrollbar-thumb {
+    background: #92400e;
+    border-radius: 4px;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #b45309;
+  ::-webkit-scrollbar-thumb:hover {
+    background: #b45309;
+  }
 }
 
 /* Scroll reveal animation helper */
