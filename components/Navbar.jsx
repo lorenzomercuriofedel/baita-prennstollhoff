@@ -50,7 +50,7 @@ export default function Navbar({ locale }) {
           </a>
 
           {/* Desktop links */}
-          <div className="hidden xl:flex items-center gap-5">
+          <div className="hidden xl:ml-auto xl:flex items-center gap-5">
             {NAVBAR_LINKS.map((l) => (
               <a
                 key={l.href}
@@ -74,9 +74,9 @@ export default function Navbar({ locale }) {
             <details key={locale} className="relative">
               <summary
                 aria-label={`${t('Lingua')}: ${currentLanguage.label}`}
-                className="grid min-h-11 min-w-10 cursor-pointer list-none place-items-center rounded text-lg text-white [&::-webkit-details-marker]:hidden"
+                className="grid min-h-11 min-w-10 cursor-pointer list-none place-items-center rounded [&::-webkit-details-marker]:hidden"
               >
-                <span aria-hidden="true">{currentLanguage.flag}</span>
+                <Image src={currentLanguage.flag} alt="" width={24} height={16} unoptimized className="h-4 w-6 object-contain" />
               </summary>
               <ul className="absolute right-0 top-full z-10 mt-2 min-w-32 rounded-lg bg-stone-900 p-1 shadow-xl">
                 {languages.map(({ code, label, flag }) => (
@@ -92,7 +92,7 @@ export default function Navbar({ locale }) {
                       }}
                       className="flex min-h-11 items-center gap-2 rounded px-2 text-sm text-stone-100 hover:bg-stone-700 aria-[current=page]:bg-stone-800"
                     >
-                      <span aria-hidden="true">{flag}</span>
+                      <Image src={flag} alt="" width={24} height={16} unoptimized className="h-4 w-6 shrink-0 object-contain" />
                       {label}
                     </Link>
                   </li>
