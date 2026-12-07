@@ -6,10 +6,31 @@ import { MapPin, Phone, Mail, Facebook, Instagram } from './Icons';
 import { PROPERTY } from '@/lib/data';
 import useReveal from '@/hooks/useReveal';
 
+const CONTACT_EMAIL = 'baitaprennstollhoff@gmail.com';
 const LISTING_URL = 'https://vacanzeinbaita.com/properties/baita-prennstoll-hof/';
 
 export default function Contact() {
   const ref = useReveal();
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const subject = encodeURIComponent('Richiesta informazioni – Baita Prennstoll Hoff');
+    const body = [
+      ['Nome', fields.get('name')],
+      ['Email', fields.get('email')],
+      ['Telefono', fields.get('phone')],
+      ['Date soggiorno', fields.get('dates')],
+      ['Ospiti', fields.get('guests')],
+      ['Messaggio', fields.get('message')],
+    ]
+      .map(([label, value]) => [label, value.trim()])
+      .filter(([, value]) => value)
+      .map(([label, value]) => `${label}: ${value}`)
+      .join('\r\n');
+
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(body)}`;
+  }
 
   return (
     <section id="contatti" className="py-24 bg-white">
@@ -69,10 +90,10 @@ export default function Contact() {
                     <div className="font-medium text-stone-800 text-sm">Email</div>
                     <div className="text-stone-500 text-xs truncate">
                       <a
-                        href="mailto:baitaprennstollhoff@gmail.com"
+                        href={`mailto:${CONTACT_EMAIL}`}
                         className="text-amber-700 hover:underline"
                       >
-                        baitaprennstollhoff@gmail.com
+                        {CONTACT_EMAIL}
                       </a>
                     </div>
                   </div>
@@ -131,10 +152,10 @@ export default function Contact() {
               </div>
               <h3 className="font-serif text-3xl text-white md:text-4xl">Disponibilità e richieste</h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone-300">
-                Su Vacanze in Baita, il portale dedicato ai soggiorni in baita nel Trentino orientale, puoi consultare le disponibilità e inviare una richiesta di soggiorno.
+                Su Vacanze in Baita, il portale dedicato ai soggiorni in baita nel Trentino orientale, puoi consultare le disponibilità.
               </p>
             </div>
-            <div className="grid flex-1 auto-rows-fr gap-3 p-4 md:p-6">
+            <div className="space-y-6 p-4 md:p-6">
               <a
                 href={`${LISTING_URL}#listing_calendar`}
                 className="group flex items-center gap-3 rounded-xl bg-amber-700 p-4 text-white transition-colors hover:bg-amber-800 md:p-5"
@@ -148,19 +169,110 @@ export default function Contact() {
                 </span>
                 <IconArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" stroke={1.5} />
               </a>
-              <a
-                href={`${LISTING_URL}#booking_form_request`}
-                className="group flex items-center gap-3 rounded-xl border border-stone-200 bg-white p-4 text-stone-800 transition-colors hover:border-amber-500 hover:bg-amber-50 md:p-5"
-              >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-amber-100 text-amber-800">
-                  <Mail aria-hidden="true" className="h-6 w-6" />
-                </span>
-                <span className="flex-1">
-                  <span className="block font-medium">Vai al modulo di richiesta</span>
-                  <span className="mt-1 block text-sm text-stone-600">Chiedi informazioni sul soggiorno</span>
-                </span>
-                <IconArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" stroke={1.5} />
-              </a>
+
+              <div>
+                <h4 className="mb-2 font-serif text-2xl text-stone-800">Richiedi informazioni</h4>
+                <p className="mb-5 text-sm text-stone-600">
+                  Compila il modulo, poi invia il messaggio precompilato dalla tua app di posta.
+                </p>
+                <form className="space-y-5" onSubmit={handleSubmit}>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div>
+                      <label htmlFor="contact-name" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                        Nome *
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        required
+                        autoComplete="name"
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
+                        placeholder="Il tuo nome"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="contact-email" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                        Email *
+                      </label>
+                      <input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
+                        placeholder="email@esempio.it"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div>
+                      <label htmlFor="contact-phone" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                        Telefono
+                      </label>
+                      <input
+                        id="contact-phone"
+                        name="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        inputMode="tel"
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
+                        placeholder="+39 ..."
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="contact-guests" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                        Ospiti
+                      </label>
+                      <select
+                        id="contact-guests"
+                        name="guests"
+                        defaultValue="2"
+                        className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
+                      >
+                        {[1, 2, 3, 4, 5].map((n) => (
+                          <option key={n} value={n}>
+                            {n} {n === 1 ? 'ospite' : 'ospiti'}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-dates" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                      Date soggiorno
+                    </label>
+                    <input
+                      id="contact-dates"
+                      name="dates"
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
+                      placeholder="es. 15–22 luglio"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-message" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                      Messaggio
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      rows="4"
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm resize-none"
+                      placeholder="Raccontaci le tue esigenze..."
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-4 bg-amber-700 hover:bg-amber-600 text-white rounded-xl uppercase tracking-wider text-sm font-medium transition-all duration-300 shadow-lg shadow-amber-900/20 flex items-center justify-center gap-3"
+                  >
+                    Apri l’app di posta
+                  </button>
+                </form>
+              </div>
             </div>
           </div>
         </div>

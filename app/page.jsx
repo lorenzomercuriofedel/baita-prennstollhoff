@@ -7,7 +7,6 @@ import Amenities from '@/components/Amenities';
 import HorseSection from '@/components/HorseSection';
 import AreaActivities from '@/components/AreaActivities';
 import InfoSection from '@/components/InfoSection';
-import Reviews from '@/components/Reviews';
 import Location from '@/components/Location';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
@@ -25,7 +24,6 @@ export default function HomePage() {
       <HorseSection />
       <AreaActivities />
       <InfoSection />
-      <Reviews />
       <Location />
       <Footer />
     </>

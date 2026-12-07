@@ -12,7 +12,6 @@ const NAVBAR_LINKS = [
   { href: '#cavalli', label: 'Cavalli' },
   { href: '#cosa-fare', label: 'Cosa fare' },
   { href: '#info-utili', label: 'Info utili' },
-  { href: '#recensioni', label: 'Recensioni' },
   { href: '#contatti', label: 'Contatti' },
 ];
 
