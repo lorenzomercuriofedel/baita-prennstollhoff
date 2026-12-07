@@ -256,17 +256,29 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="contact-dates" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
-                      Date soggiorno
-                    </label>
-                    <input
-                      id="contact-dates"
-                      name="dates"
-                        maxLength={160}
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
-                      placeholder="es. 15–22 luglio"
-                    />
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="min-w-0">
+                      <label htmlFor="contact-arrival" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                        Arrivo desiderato
+                      </label>
+                      <input
+                        id="contact-arrival"
+                        name="arrival"
+                        type="date"
+                        className="w-full min-w-0 px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <label htmlFor="contact-departure" className="block text-xs text-stone-500 uppercase tracking-wider mb-2">
+                        Partenza desiderata
+                      </label>
+                      <input
+                        id="contact-departure"
+                        name="departure"
+                        type="date"
+                        className="w-full min-w-0 px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 focus:border-amber-500 focus:outline-none transition-colors text-sm"
+                      />
+                    </div>
                   </div>
 
                   <div>

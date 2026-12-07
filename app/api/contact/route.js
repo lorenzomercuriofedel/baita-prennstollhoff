@@ -2,10 +2,24 @@ const fields = [
   ['name', 'Nome', 120],
   ['email', 'Email', 254],
   ['phone', 'Telefono', 40],
-  ['dates', 'Date soggiorno', 160],
+  ['arrival', 'Arrivo desiderato', 10],
+  ['departure', 'Partenza desiderata', 10],
   ['guests', 'Ospiti', 1],
   ['message', 'Messaggio', 3000],
 ];
+
+const italianDate = new Intl.DateTimeFormat('it-IT', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+function isValidDate(value) {
+  if (!/^[1-9]\d{3}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
 
 export async function POST(request) {
   if (request.headers.get('content-type')?.split(';')[0] !== 'application/json') {
@@ -20,11 +34,17 @@ export async function POST(request) {
   if (data.website) return Response.json({ ok: true });
 
   const values = fields.map(([key]) => typeof data[key] === 'string' ? data[key].trim() : '');
-  const [name, email, , , guests] = values;
+  const [name, email, , arrival, departure, guests] = values;
   if (!name || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)
     || !/^[1-5]$/.test(guests)
     || values.some((value, index) => value.length > fields[index][2])) {
     return Response.json({ error: 'Controlla i dati inseriti nel modulo.' }, { status: 400 });
+  }
+
+  if ((arrival || departure) && (!isValidDate(arrival) || !isValidDate(departure) || departure <= arrival)) {
+    return Response.json({
+      error: 'Inserisci entrambe le date. La partenza deve essere successiva all’arrivo.',
+    }, { status: 400 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -34,8 +54,14 @@ export async function POST(request) {
   }
 
   const text = fields
-    .map(([, label], index) => values[index] && `${label}: ${values[index]}`)
-    .filter(Boolean)
+    .map(([key, label], index) => {
+      const value = values[index];
+      return [label, value && (key === 'arrival' || key === 'departure')
+        ? italianDate.format(new Date(value))
+        : value];
+    })
+    .filter(([, value]) => value)
+    .map(([label, value]) => `${label}: ${value}`)
     .join('\n');
 
   try {
